@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Le Grimoire — Compositions de Trouble Brewing</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="night-sheet.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true">✦</span>Trouble Brewing</a>
+      <span class="secret"><span aria-hidden="true"></span> Secret Conteur</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <h1>Le Grimoire</h1>
+      <button id="new-composition" class="primary new-composition" type="button" aria-haspopup="dialog"><span aria-hidden="true">+</span> Nouvelle compo</button>
+    </div>
+
+    <div class="workspace">
+      <section id="proposal" class="proposal panel" aria-label="Composition proposée"></section>
+      <p id="announcement" class="sr-only" role="status"></p>
+      <noscript>Active JavaScript pour consulter les compositions.</noscript>
+    </div>
+    <footer>54 compositions de 7 à 15 joueurs. Les niveaux et l’équilibre sont des estimations.</footer>
+  </main>
+
+  <dialog id="table-dialog" aria-labelledby="table-title">
+      <form class="filters panel" id="filters">
+        <div class="dialog-heading">
+          <h2 id="table-title">Ta table</h2>
+          <button id="close-table" class="secondary close-table" type="button" aria-label="Fermer les réglages">×</button>
+        </div>
+        <label class="player-label" for="players">Nombre de joueurs <span>hors Voyageurs</span></label>
+        <select id="players" name="players">
+          <option value="7">7 joueurs</option>
+          <option value="8">8 joueurs</option>
+          <option value="9" selected>9 joueurs</option>
+          <option value="10">10 joueurs</option>
+          <option value="11">11 joueurs</option>
+          <option value="12">12 joueurs</option>
+          <option value="13">13 joueurs</option>
+          <option value="14">14 joueurs</option>
+          <option value="15">15 joueurs</option>
+        </select>
+
+        <fieldset>
+          <legend>Critères facultatifs</legend>
+          <div class="criterion" data-criterion="playerLevel">
+            <label class="criterion-toggle"><input type="checkbox" name="usePlayerLevel"> Difficulté joueurs</label>
+            <output id="player-level-value" for="player-level">Intermédiaire</output>
+            <input id="player-level" type="range" min="1" max="3" value="2" step="1" disabled aria-label="Niveau de difficulté joueurs">
+            <div class="scale" aria-hidden="true"><span>Simple</span><span>Avancé</span></div>
+          </div>
+          <div class="criterion" data-criterion="storyLevel">
+            <label class="criterion-toggle"><input type="checkbox" name="useStoryLevel"> Difficulté Conteur</label>
+            <output id="story-level-value" for="story-level">Intermédiaire</output>
+            <input id="story-level" type="range" min="1" max="3" value="2" step="1" disabled aria-label="Niveau de difficulté Conteur">
+            <div class="scale" aria-hidden="true"><span>Simple</span><span>Avancé</span></div>
+          </div>
+          <div class="criterion balance" data-criterion="balance">
+            <label class="criterion-toggle"><input type="checkbox" name="useBalance"> Équilibre</label>
+            <output id="balance-value" for="balance">Équilibré</output>
+            <input id="balance" type="range" min="-1" max="1" value="0" step="1" disabled aria-label="Équilibre entre Gentils et Méchants">
+            <div class="scale" aria-hidden="true"><span>Gentils</span><span>Méchants</span></div>
+          </div>
+        </fieldset>
+
+        <button class="primary" type="submit">Proposer une compo <span aria-hidden="true">→</span></button>
+        <p id="match-count" class="match-count" aria-live="polite"></p>
+        <div id="no-match" class="no-match" hidden>
+          <p>Tu peux modifier tes critères ou afficher la compo la plus proche.</p>
+          <button id="closest" class="secondary" type="button">Afficher la plus proche</button>
+        </div>
+      </form>
+  </dialog>
+
+  <dialog id="bluff-presentation" aria-labelledby="bluff-title">
+    <div class="bluff-screen">
+      <h2 id="bluff-title">Alibis</h2>
+      <div id="bluff-presentation-tokens"></div>
+      <div class="bluff-exit">
+        <button id="leave-bluffs" class="secondary" type="button">Retour Conteur</button>
+        <div id="confirm-bluff-exit" hidden>
+          <p>Tu as repris le téléphone ?</p>
+          <div class="bluff-exit-buttons">
+            <button id="keep-bluffs" class="secondary" type="button">Rester sur les alibis</button>
+            <button id="return-to-grimoire" class="secondary" type="button">Reprendre le grimoire</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
